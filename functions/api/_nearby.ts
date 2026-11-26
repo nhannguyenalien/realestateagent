@@ -1,6 +1,6 @@
 import { db, type Env } from './_shared';
 import type { Nearby } from '../../lib/nearby';
-export type NearbyFilters = { keyword?: string | null; location?: string | null; propertyType?: string | null; agencySlug?: string | null; minPrice?: number; maxPrice?: number; minBedrooms?: number; minBathrooms?: number; minArea?: number; maxArea?: number; currency?: string | null; limit?: number };
+export type NearbyFilters = { keyword?: string | null; location?: string | null; propertyType?: string | null; agencySlug?: string | null; listingType?: string | null; minPrice?: number; maxPrice?: number; minBedrooms?: number; minBathrooms?: number; minArea?: number; maxArea?: number; currency?: string | null; limit?: number };
 export async function searchNearby(env: Env, center: Nearby, f: NearbyFilters = {}) {
   const sql = db(env);
   return sql`
@@ -25,6 +25,7 @@ export async function searchNearby(env: Env, center: Nearby, f: NearbyFilters = 
         AND (${f.propertyType || null}::text IS NULL OR lower(p.property_type)=lower(${f.propertyType || null}))
         AND (${f.agencySlug || null}::text IS NULL OR ag.slug=${f.agencySlug || null})
         AND (${f.currency || null}::text IS NULL OR p.currency=${f.currency || null})
+        AND (${f.listingType || null}::text IS NULL OR COALESCE(to_jsonb(p)->>'listing_type','sale')=${f.listingType || null})
         AND p.price>=${f.minPrice || 0} AND (${f.maxPrice || 0}::numeric=0 OR p.price<=${f.maxPrice || 0})
         AND p.bedrooms>=${f.minBedrooms || 0} AND p.bathrooms>=${f.minBathrooms || 0}
         AND (${f.minArea || 0}::numeric=0 OR p.area_sqm>=${f.minArea || 0}) AND (${f.maxArea || 0}::numeric=0 OR p.area_sqm<=${f.maxArea || 0})
