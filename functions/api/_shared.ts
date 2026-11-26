@@ -60,9 +60,9 @@ export function randomToken(bytes=32){const data=crypto.getRandomValues(new Uint
 
 const schoolApiBase="https://apic.schoolsai.work";
 export async function schoolsAiChat(apiKey:string,body:unknown){
-  const response=await fetch(`${schoolApiBase}/api/v1/marketplace-chat`,{method:"POST",headers:{authorization:`Bearer ${apiKey}`,"content-type":"application/json"},body:JSON.stringify(body)});
+  const response=await fetch(`${schoolApiBase}/api/v1/chat`,{method:"POST",headers:{authorization:`Bearer ${apiKey}`,"content-type":"application/json"},body:JSON.stringify(body)});
   const data:Record<string,unknown>=await response.json<Record<string,unknown>>().catch(()=>({}));
-  if(!response.ok)throw new Error(typeof data.error==="string"?data.error:`SchoolsAI returned ${response.status}`);
+  if(!response.ok){const error=data.error as string|{message?:string}|undefined;throw new Error(`SchoolsAI returned ${response.status}: ${(typeof error==="string"?error:error?.message)||"unknown error"}`)}
   return data;
 }
 // Cloudflare Workers WebCrypto currently caps PBKDF2 at 100,000 iterations.

@@ -1,4 +1,5 @@
 import {safeVideoUrl} from "../../../lib/property-media";
+import { parseListingType } from "../../../lib/listing-type";
 import { cleanImageList, currentUser, db, ensureAgent, json, replaceImages, type Env } from "../_shared";
 
 export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
@@ -11,6 +12,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
     const rows = await sql`
       SELECT id::text, slug, to_jsonb(properties)->>'video_url' AS "videoUrl", title, description, price::float8 AS price, currency,
              bedrooms, bathrooms, property_type AS "propertyType",
+             COALESCE(to_jsonb(properties)->>'listing_type', 'sale') AS "listingType",
              COALESCE(primary_image_url, '/assets/figma/property-1.png') AS "imageUrl", city, region, address_line AS address,
              area_sqm::float8 AS "areaSqm", latitude::float8, longitude::float8
       FROM properties
@@ -47,9 +49,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
     const agentId = await ensureAgent(env, user);
     const rows = await sql`
       INSERT INTO properties (slug, title, description, price, currency, bedrooms, bathrooms,
-        property_type, video_url, primary_image_url, city, region, address_line, area_sqm, latitude, longitude, status, agent_id)
+        property_type, listing_type, video_url, primary_image_url, city, region, address_line, area_sqm, latitude, longitude, status, agent_id)
       VALUES (${slug}, ${title}, ${textValue(body.description, 5000)}, ${price}, ${textValue(body.currency, 3) || "USD"},
-        ${numberValue(body.bedrooms)}, ${numberValue(body.bathrooms)}, ${textValue(body.propertyType, 50) || "Apartment"},
+        ${numberValue(body.bedrooms)}, ${numberValue(body.bathrooms)}, ${textValue(body.propertyType, 50) || "Apartment"}, ${parseListingType(body.listingType) || "sale"},
         ${safeVideoUrl(body.videoUrl)||null}, ${images[0] || textValue(body.imageUrl, 1000) || "/assets/figma/property-1.png"}, ${city}, ${textValue(body.region, 100)},
         ${textValue(body.address, 240)}, ${area}, ${numberValue(body.latitude) || null}, ${numberValue(body.longitude) || null}, 'draft', ${agentId}::uuid)
       RETURNING id::text, slug

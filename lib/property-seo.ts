@@ -1,4 +1,5 @@
 import type { Property } from "@/types/property";
+import { pricePeriod } from "./listing-type";
 
 export const SITE_NAME = "Realestate Schoolsai";
 
@@ -10,6 +11,6 @@ export function propertyTitle(p: Pick<Property, "title">) {
 
 export function propertyDescription(p: Property) {
   const place = [p.address, p.region, p.city].filter(Boolean).join(", ");
-  const facts = `${p.bedrooms} bed, ${p.bathrooms} bath, ${p.areaSqm} m², ${priceLabel(p)}`;
+  const facts = `${p.bedrooms} bed, ${p.bathrooms} bath, ${p.areaSqm} m², ${priceLabel(p)}${pricePeriod(p)}`;
   return `${p.title}${place ? ` in ${place}` : ""} — ${facts}. ${(p.description || "").slice(0, 120)}`.trim().slice(0, 300);
 }

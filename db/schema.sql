@@ -26,6 +26,8 @@ CREATE TABLE IF NOT EXISTS properties (
   title text NOT NULL,
   description text NOT NULL,
   property_type text NOT NULL,
+  listing_type text NOT NULL DEFAULT 'sale' CHECK (listing_type IN ('sale', 'rent')),
+  street_view_url text,
   status property_status NOT NULL DEFAULT 'draft',
   price numeric(14,2) NOT NULL CHECK (price >= 0),
   currency char(3) NOT NULL DEFAULT 'USD',

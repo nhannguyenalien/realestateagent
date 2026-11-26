@@ -10,9 +10,11 @@ export type Property = {
   bedrooms: number;
   bathrooms: number;
   propertyType: string;
+  listingType?: "sale" | "rent";
   imageUrl: string;
   images?: string[];
   videoUrl?: string;
+  streetViewUrl?: string;
   city?: string;
   region?: string;
   address?: string;

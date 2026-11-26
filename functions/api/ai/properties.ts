@@ -35,7 +35,7 @@ export async function searchPublishedProperties(env: Env, url: URL): Promise<Res
     if (id) {
       const rows = await sql`
         SELECT p.id::text, p.slug, p.title, to_jsonb(p)->>'video_url' AS "videoUrl", p.description, p.price::float8 AS price, p.currency,
-               p.bedrooms, p.bathrooms, p.area_sqm::float8 AS "areaSqm", p.property_type AS "propertyType",
+               p.bedrooms, p.bathrooms, p.area_sqm::float8 AS "areaSqm", p.property_type AS "propertyType", COALESCE(to_jsonb(p)->>'listing_type','sale') AS "listingType",
                p.address_line AS address, p.city, p.region, p.country_code AS "countryCode",
                COALESCE(p.primary_image_url, '/assets/figma/property-1.png') AS "imageUrl",
                ag.slug AS "agencySlug", ag.name AS "agencyName"
@@ -78,7 +78,7 @@ export async function searchPublishedProperties(env: Env, url: URL): Promise<Res
     const rows = await sql`
       SELECT p.id::text, p.slug, p.title, to_jsonb(p)->>'video_url' AS "videoUrl", LEFT(p.description, 800) AS description,
              p.price::float8 AS price, p.currency, p.bedrooms, p.bathrooms,
-             p.area_sqm::float8 AS "areaSqm", p.property_type AS "propertyType",
+             p.area_sqm::float8 AS "areaSqm", p.property_type AS "propertyType", COALESCE(to_jsonb(p)->>'listing_type','sale') AS "listingType",
              p.address_line AS address, p.city, p.region, p.country_code AS "countryCode",
              COALESCE(p.primary_image_url, '/assets/figma/property-1.png') AS "imageUrl",
              ag.slug AS "agencySlug", ag.name AS "agencyName"

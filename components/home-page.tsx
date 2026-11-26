@@ -1,5 +1,6 @@
 "use client";
 
+import { pricePeriod } from "@/lib/listing-type";
 import { useEffect, useState } from "react";
 import { featuredProperties } from "@/lib/seed-data";
 import type { Property } from "@/types/property";
@@ -18,7 +19,7 @@ const shortcuts = ["shortcut-1.svg", "shortcut-2.svg", "shortcut-3.svg", "shortc
 
 function PropertyCard({ property, c, language }: { property: Property; c: Record<string,string>; language: Language }) {
   const locale = { en:"en-US", vi:"vi-VN", ja:"ja-JP", fr:"fr-FR", es:"es-ES" }[language];
-  const price = new Intl.NumberFormat(locale, { style:"currency", currency:property.currency, maximumFractionDigits:0 }).format(property.price);
+  const price = new Intl.NumberFormat(locale, { style:"currency", currency:property.currency, maximumFractionDigits:0 }).format(property.price) + pricePeriod(property, language);
   return <article className="card propertyCard realListingCard">
     <a href={`/properties/${property.slug}/`} className="propertyImageLink"><img className="propertyImage" src={property.imageUrl} alt={property.title}/><span>{c.live}</span></a>
     <div><p className="listingLocation">⌖ {[property.address, property.city].filter(Boolean).join(", ")}</p><h3>{property.title}</h3><p className="clamp">{property.description}</p></div>

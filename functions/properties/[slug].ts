@@ -14,7 +14,7 @@ export const onRequestGet: PagesFunction<Env & { ASSETS: Fetcher }> = async ({ e
 
   let listing: Property | null = null;
   try {
-    const rows = await db(env)`SELECT slug, title, description, price::float8 AS price, currency, bedrooms, bathrooms, area_sqm::float8 AS "areaSqm",
+    const rows = await db(env)`SELECT slug, title, description, COALESCE(to_jsonb(properties)->>'listing_type', 'sale') AS "listingType", price::float8 AS price, currency, bedrooms, bathrooms, area_sqm::float8 AS "areaSqm",
       address_line AS address, city, region, COALESCE(primary_image_url, '/assets/figma/property-1.png') AS "imageUrl"
       FROM properties WHERE slug = ${slug} AND status = 'published' LIMIT 1`;
     listing = (rows[0] as unknown as Property) || null;

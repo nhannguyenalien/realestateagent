@@ -26,12 +26,12 @@ try {
  assert.equal((await (await get('latitude=10.7769&longitude=106.7009&radius_km=5&agency_slug=missing-agency')).json()).count,0);
  const chat=await load('functions/api/ai/chat.ts');
  let context;const originalFetch=globalThis.fetch;
- globalThis.fetch=async(url,options)=>{if(String(url).includes('apic.schoolsai.work')){context=JSON.parse(JSON.parse(options.body).item_context);return Response.json({reply:'Demo response'})}return originalFetch(url,options)};
+ globalThis.fetch=async(url,options)=>{if(String(url).includes('apic.schoolsai.work')){assert.match(String(url),/\/api\/v1\/chat$/);const sent=JSON.parse(options.body);assert(sent.session&&sent.question.length<=10000);context=JSON.parse(sent.question.split('\n').at(-1));return Response.json({reply:'Demo response'})}return originalFetch(url,options)};
  const post=(body)=>chat.onRequestPost({env,request:new Request('http://localhost/api/ai/chat',{method:'POST',body:JSON.stringify(body)})});
  assert.equal((await (await post({language:'vi',messages:[{role:'user',content:'Tìm nhà quanh đây'}]})).json()).requiresLocation,true);
  const response=await post({language:'vi',location:{latitude:10.7769,longitude:106.7009,radiusKm:20},messages:[{role:'user',content:'Tìm căn hộ dưới 3 tỷ trong bán kính 5 km'}]});
  assert.equal(response.status,200);
- const payload=await response.json();assert.deepEqual(payload.properties.map(p=>p.id),context.searchResults.map(p=>p.id));assert(payload.properties.every(p=>p.imageUrl&&p.currency&&typeof p.distanceKm==='number'));assert(payload.properties.every(p=>!p.videoUrl));
+ const payload=await response.json();assert.deepEqual(payload.properties.map(p=>p.id),context.searchResults.map((r,i)=>payload.properties[i].slug===r.slug?payload.properties[i].id:null));assert(payload.properties.every(p=>p.imageUrl&&p.currency&&typeof p.distanceKm==='number'));assert(payload.properties.every(p=>!p.videoUrl));assert(context.searchResults.every(r=>r.hasVideo===false&&!('imageUrl' in r)));
 assert.equal(context.searchResults.length,2);assert.equal(context.searchCriteria.radiusKm,5);assert.equal(context.searchCriteria.currency,'VND');assert.match(context.instructions,/fictional demo/);
  assert.equal((await post({location:{latitude:91,longitude:0},messages:[{role:'user',content:'hello'}]})).status,400);
  const empty=await (await post({location:{latitude:0,longitude:0,radiusKm:1},messages:[{role:'user',content:'Tìm nhà quanh đây'}]})).json();assert.deepEqual(empty.properties,[]);

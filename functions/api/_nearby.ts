@@ -7,7 +7,7 @@ export async function searchNearby(env: Env, center: Nearby, f: NearbyFilters = 
     WITH candidates AS (
       SELECT p.id::text,p.slug,p.title,to_jsonb(p)->>'video_url' AS "videoUrl",LEFT(p.description,800) AS description,
         p.price::float8 AS price,p.currency,p.bedrooms,p.bathrooms,p.area_sqm::float8 AS "areaSqm",
-        p.property_type AS "propertyType",p.address_line AS address,p.city,p.region,
+        p.property_type AS "propertyType",COALESCE(to_jsonb(p)->>'listing_type','sale') AS "listingType",p.address_line AS address,p.city,p.region,
         p.latitude::float8 AS latitude,p.longitude::float8 AS longitude,
         p.slug LIKE 'demo-nearby-%' AS "isDemo",
         COALESCE(p.primary_image_url,'/assets/figma/property-1.png') AS "imageUrl",

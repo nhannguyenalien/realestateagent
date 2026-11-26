@@ -156,3 +156,17 @@ footer{margin-top:80px;background:#10131d;color:#fff}.footerMain{max-width:1400p
 .formActions>.dashPrimary{background:#eb6753;border-color:#eb6753}.submitNotice.error{color:#b42318;background:#fef3f2}.dashTable table{min-width:660px}.dashTable td:last-child{white-space:nowrap}
 @media(max-width:520px){.officeTabs{width:100%;max-width:100%;overflow-x:auto}.officeTabs button{padding:12px 18px;white-space:nowrap;flex:0 0 auto}}
 .viewingForm{margin-top:18px}.viewingForm input[type=datetime-local]{width:100%;font:inherit}
+/* AI advisor avatar */
+.aiAdvisor .aiLauncher{width:76px;height:76px;padding:0;overflow:hidden;border:3px solid #fff;background:linear-gradient(145deg,#e9e0ff,#cfe4ff);box-shadow:0 0 0 2px #703bf7,0 16px 40px #15101f55;transition:transform .2s ease}.aiAdvisor .aiLauncher:hover{transform:translateY(-3px) scale(1.05)}.aiAdvisor .aiLauncher img{display:block;width:100%;height:100%;object-fit:contain}.aiPanel header>span{width:44px;height:44px;flex:none;overflow:hidden;border-radius:50%;background:linear-gradient(145deg,#e9e0ff,#cfe4ff)}.aiPanel header>span img{width:100%;height:100%;object-fit:contain}@media(max-width:800px){.aiAdvisor .aiLauncher{width:62px;height:62px}}@media(prefers-reduced-motion:reduce){.aiAdvisor .aiLauncher{transition:none}}
+/* Listing gallery with fewer than five photos fills the grid instead of repeating them */
+@media(min-width:561px){.homezGallery[class*="shots-"]{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.homezGallery[class*="shots-"] img{min-width:0;min-height:0;width:100%;height:100%}.homezGallery.shots-1{grid-template-columns:1fr}.homezGallery.shots-1 img{grid-row:1/3}.homezGallery.shots-2{grid-template-columns:1fr 1fr}.homezGallery.shots-2 img{grid-row:1/3}.homezGallery.shots-3{grid-template-columns:2fr 1fr}.homezGallery.shots-4 img:nth-of-type(2){grid-column:2/4}}
+/* Call and SMS buttons on listings; a fixed bar on phones and tablets */
+.contactButtons{display:flex;gap:10px;margin-top:12px}
+.contactButtons a,.contactButtons button{cursor:pointer;font-family:inherit;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid #16794a;font-size:16px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
+.contactButtons .contactCall{background:#16794a;color:#fff;white-space:nowrap}
+.contactButtons .contactAsk{background:#fff;color:#10131d}
+.quickAgent .contactButtons{flex-direction:column;align-self:stretch;align-items:stretch;justify-self:stretch;width:100%;min-width:0}.quickAgent .contactButtons a,.quickAgent .contactButtons button{flex:none;padding:0 12px}
+.contactButtons.contactBar{display:none}
+@media(max-width:800px){.contactButtons.contactBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;margin:0;padding:10px 88px 10px 12px;background:#fff;box-shadow:0 -6px 24px #10131d22}.contactButtons.contactBar a,.contactButtons.contactBar button{padding:0 8px}body:has(.contactBar){padding-bottom:76px}}
+/* On phones and tablets the listing's own "Ask assistant" button replaces the floating chat icon */
+@media(max-width:800px){body:has(.contactBar) .aiAdvisor:not(.aiWorkspace) .aiLauncher{display:none}body:has(.contactBar) .contactButtons.contactBar{padding-right:12px}}
